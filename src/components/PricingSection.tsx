@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Sparkles, Users, BookOpen, X, Send, MessageCircle, MessageSquare, Heart, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import individualImage from '../assets/dinara-movies-about.png';
@@ -12,6 +12,7 @@ import goosebumpsLessonImage from '../assets/goosebumps-2-sample-2.png';
 export function PricingSection() {
   const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
   const [pricingIndex, setPricingIndex] = useState(0);
+  const pricingAutoDirection = useRef<1 | -1>(1);
   const [pricingViewportRef, pricingEmblaApi] = useEmblaCarousel({
     loop: false,
     align: 'center',
@@ -50,6 +51,21 @@ export function PricingSection() {
       pricingEmblaApi.off('reInit', updateIndex);
     };
   }, [pricingEmblaApi]);
+
+  useEffect(() => {
+    if (!pricingEmblaApi || selectedFormat) return;
+
+    const timerId = window.setTimeout(() => {
+      const lastIndex = pricingEmblaApi.scrollSnapList().length - 1;
+
+      if (pricingIndex >= lastIndex) pricingAutoDirection.current = -1;
+      if (pricingIndex <= 0) pricingAutoDirection.current = 1;
+
+      pricingEmblaApi.scrollTo(pricingIndex + pricingAutoDirection.current);
+    }, 6000);
+
+    return () => window.clearTimeout(timerId);
+  }, [pricingEmblaApi, pricingIndex, selectedFormat]);
 
   const carouselFormats = [
     {
