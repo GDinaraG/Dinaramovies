@@ -97,6 +97,12 @@ export function CatalogSection() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [showContactOptions, setShowContactOptions] = useState(false);
 
+  const openAsyncFormat = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    window.dispatchEvent(new CustomEvent('select-pricing-format', { detail: { key: 'async' } }));
+    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   // Image collections for each catalog item
   const catalogImages: { [key: string]: string[] } = {
     'Inside Out 2': [insideOut2Image1, insideOut2Image2, insideOut2Image3],
@@ -508,8 +514,10 @@ export function CatalogSection() {
                         </span>
                       </div>
                       {item.selfStudyAvailable && (
-                        <span 
-                          className="text-xs bg-[#c084fc]/20 text-[#c084fc] px-3 py-1.5 rounded-xl border border-[#c084fc]/50 shadow-[0_0_10px_rgba(192,132,252,0.3)]"
+                        <button
+                          type="button"
+                          onClick={openAsyncFormat}
+                          className="catalog-self-study-link text-xs bg-[#c084fc]/20 text-[#c084fc] px-3 py-1.5 rounded-xl border border-[#c084fc]/50 shadow-[0_0_10px_rgba(192,132,252,0.3)]"
                           style={{
                             minWidth: '112px',
                             textAlign: 'center',
@@ -518,7 +526,7 @@ export function CatalogSection() {
                           }}
                         >
                           Можно пройти<br />самостоятельно
-                        </span>
+                        </button>
                       )}
                     </div>
 

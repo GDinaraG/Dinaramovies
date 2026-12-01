@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { CombinedFormatSection } from './components/CombinedFormatSection';
 import { AboutSection } from './components/AboutSection';
+import { VideoShowcaseSection } from './components/VideoShowcaseSection';
 import { CatalogSection } from './components/CatalogSection';
 import { PricingSection } from './components/PricingSection';
 import { BonusWheelSection } from './components/BonusWheelSection';
@@ -49,6 +50,7 @@ export default function App() {
         <AboutSection />
         <CatalogSection />
         <PricingSection />
+        <VideoShowcaseSection />
         <BonusWheelSection />
         <FaqSection />
       </main>

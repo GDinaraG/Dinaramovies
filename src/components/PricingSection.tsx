@@ -1,8 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Sparkles, Users, BookOpen, X, Send, MessageCircle, MessageSquare, Heart, ChevronLeft } from 'lucide-react';
+import useEmblaCarousel from 'embla-carousel-react';
+import { Sparkles, Users, BookOpen, X, Send, MessageCircle, MessageSquare, Heart, ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import individualImage from '../assets/dinara-movies-about.png';
+import asyncImage from '../assets/goosebumps-2-sample-1.png';
+import groupSpeakingImage from '../assets/cbf21d473cc5c0578fa8bd45a53e3835bf912e25.png';
+import groupVideoImage from '../assets/7514af2591455042492ca6c1a5d6612c8415bd27.png';
+import groupPracticeImage from '../assets/5520d63e3a6937241b7cc92bb867aa4be94db3df.png';
+import sulphurLessonImage from '../assets/sulphur-springs-season-1-sample-1.jpg';
+import goosebumpsLessonImage from '../assets/goosebumps-2-sample-2.png';
 
 export function PricingSection() {
   const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
+  const [pricingIndex, setPricingIndex] = useState(0);
+  const [pricingViewportRef, pricingEmblaApi] = useEmblaCarousel({ loop: true, align: 'center', startIndex: 1 });
   const discountEndsAt = new Date('2026-08-31T23:59:59+03:00').getTime();
   const [discountTimeLeft, setDiscountTimeLeft] = useState(() => Math.max(0, discountEndsAt - Date.now()));
 
@@ -22,13 +32,165 @@ export function PricingSection() {
   const discountHours = Math.floor((totalMinutesLeft % (60 * 24)) / 60);
   const discountMinutes = totalMinutesLeft % 60;
 
+  useEffect(() => {
+    if (!pricingEmblaApi) return;
+    const updateIndex = () => setPricingIndex(pricingEmblaApi.selectedScrollSnap());
+    updateIndex();
+    pricingEmblaApi.on('select', updateIndex);
+    pricingEmblaApi.on('reInit', updateIndex);
+    return () => {
+      pricingEmblaApi.off('select', updateIndex);
+      pricingEmblaApi.off('reInit', updateIndex);
+    };
+  }, [pricingEmblaApi]);
+
+  const carouselFormats = [
+    {
+      key: 'group',
+      label: 'Вместе',
+      title: 'Пары и мини-группы',
+      price: '1200',
+      oldPrice: '1500 ₽',
+      unit: 'с человека',
+      images: [groupSpeakingImage, groupVideoImage, groupPracticeImage],
+      extraBenefit: 'Подбор пары по уровню',
+      description: 'Занятия в паре или мини-группе до 4 человек. Общение с единомышленниками, взаимная мотивация и более доступная цена.',
+      features: ['2–4 человека', 'Общение в группе', 'Можно прийти вместе с другом'],
+      format: 'Мини-группы и пары',
+      icon: Users
+    },
+    {
+      key: 'individual',
+      label: 'Персонально',
+      title: 'Индивидуальные занятия',
+      price: '1500',
+      oldPrice: '1800 ₽',
+      unit: '',
+      images: [individualImage],
+      extraBenefit: null,
+      description: 'Занятия один на один. Полное внимание преподавателя, программа под ваши цели, гибкий график и темп обучения.',
+      features: ['Индивидуальная программа', 'Гибкое расписание', 'Максимум внимания'],
+      format: 'Индивидуальные занятия',
+      icon: Sparkles
+    },
+    {
+      key: 'async',
+      label: 'Самостоятельно',
+      title: 'Асинхронные занятия',
+      price: '3499',
+      oldPrice: '5499 ₽',
+      unit: '',
+      images: [asyncImage, goosebumpsLessonImage, sulphurLessonImage],
+      extraBenefit: null,
+      description: 'Полная программа по фильму на ваш выбор с готовыми заданиями и автопроверкой. Я проверяю устные задания и отвечаю на вопросы в чате.',
+      features: ['Личный аккаунт на 30 дней', 'Свой темп обучения', 'Обратная связь'],
+      format: 'Самостоятельное прохождение',
+      icon: BookOpen
+    }
+  ];
+
+  useEffect(() => {
+    const selectRequestedFormat = (event: Event) => {
+      const requestedKey = (event as CustomEvent<{ key?: string }>).detail?.key;
+      const requestedIndex = carouselFormats.findIndex((format) => format.key === requestedKey);
+      if (requestedIndex >= 0) pricingEmblaApi?.scrollTo(requestedIndex);
+    };
+
+    window.addEventListener('select-pricing-format', selectRequestedFormat);
+    return () => window.removeEventListener('select-pricing-format', selectRequestedFormat);
+  }, [pricingEmblaApi]);
+
   return (
     <>
     <section id="pricing" className="py-12 px-6">
       <div className="max-w-7xl mx-auto">
         <h2 className="pricing-section-title text-center mb-12">Форматы и стоимость</h2>
+
+        <div className="pricing-carousel" aria-label="Форматы и стоимость занятий">
+          <button
+            type="button"
+            className="pricing-carousel__arrow pricing-carousel__arrow--left"
+            onClick={() => pricingEmblaApi?.scrollPrev()}
+            aria-label="Предыдущий формат"
+          >
+            <ChevronLeft size={25} />
+          </button>
+
+          <div className="pricing-carousel__viewport" ref={pricingViewportRef}>
+            <div className="pricing-carousel__rail">
+              {carouselFormats.map((format, index) => {
+                const Icon = format.icon;
+                return (
+                  <article
+                    className={`pricing-carousel__slide pricing-carousel__slide--${format.key}${pricingIndex === index ? ' is-selected' : ''}`}
+                    key={format.key}
+                  >
+                    <div className="pricing-carousel__visual">
+                      <div className={`pricing-carousel__photo-grid${format.images.length === 1 ? ' pricing-carousel__photo-grid--single' : ''}`} aria-hidden="true">
+                        {format.images.map((image, imageIndex) => (
+                          <img src={image} alt="" key={`${format.key}-${imageIndex}`} />
+                        ))}
+                      </div>
+                      <div className="pricing-carousel__shade" />
+                      <div className="pricing-carousel__headline">
+                        <h3>{format.title}</h3>
+                        <div className="pricing-carousel__price">
+                          <strong>{format.price} ₽</strong>
+                          <s>{format.oldPrice}</s>
+                        </div>
+                        {format.unit && <span className="pricing-carousel__unit">{format.unit}</span>}
+                      </div>
+                    </div>
+
+                    <div className="pricing-carousel__body">
+                      <span className="pricing-carousel__label"><Icon size={17} />{format.label}</span>
+                      <p>{format.description}</p>
+                      {format.key === 'individual' && discountActive && (
+                        <div className="pricing-carousel__discount">
+                          <span>При записи до 31 августа: 8 занятий со скидкой по слову «Август»</span>
+                          <strong>{discountDays} дн. <i>:</i> {discountHours} ч. <i>:</i> {discountMinutes} мин.</strong>
+                        </div>
+                      )}
+                      <ul>
+                        {format.features.map((feature) => (
+                          <li key={feature}><Check size={18} /> <span>{feature}</span></li>
+                        ))}
+                        {format.extraBenefit && (
+                          <li><Check size={18} /> <span>{format.extraBenefit}</span></li>
+                        )}
+                      </ul>
+                      <button type="button" onClick={() => setSelectedFormat(format.format)}>Выбрать</button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="pricing-carousel__arrow pricing-carousel__arrow--right"
+            onClick={() => pricingEmblaApi?.scrollNext()}
+            aria-label="Следующий формат"
+          >
+            <ChevronRight size={25} />
+          </button>
+
+          <div className="pricing-carousel__dots" aria-label="Выбор формата">
+            {carouselFormats.map((format, index) => (
+              <button
+                type="button"
+                key={format.key}
+                className={pricingIndex === index ? 'is-active' : ''}
+                onClick={() => pricingEmblaApi?.scrollTo(index)}
+                aria-label={`Показать формат «${format.title}»`}
+                aria-current={pricingIndex === index ? 'true' : undefined}
+              />
+            ))}
+          </div>
+        </div>
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="pricing-legacy-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" aria-hidden="true">
           {/* Group */}
           <div className="pricing-format-card bg-gradient-to-br from-[#1a2347]/60 to-[#0f1629]/60 rounded-2xl p-8 backdrop-blur-sm border border-white/10 hover:border-[#ffd700]/30 transition-all duration-300 relative overflow-hidden flex flex-col">
             <div className="flex items-center gap-2 mb-4">

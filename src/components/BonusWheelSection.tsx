@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronLeft, ChevronRight, Clapperboard, Copy, Gift, MessageCircle, MessageSquare, Send, Ticket, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Clapperboard, Copy, Gift, MessageCircle, MessageSquare, Send, X } from 'lucide-react';
 import insideOutPoster from '../assets/0f307264768885e16d5ab8cb0e8f03a2a63bc820.png';
 import silverpointPoster from '../assets/b20222c4b1e1077f58c91f08f2dae2dffb537c4f.png';
 import sulphurSpringsPoster from '../assets/sulphur-springs-season-1-poster.jpg';
@@ -223,16 +223,23 @@ export function BonusWheelSection() {
   return (
     <>
       {bonusVisible && (
-        <button type="button" className="cinema-bonus-tab" onClick={openBonus} aria-label="Получить бонус">
-          <span className="cinema-bonus-tab__icon"><Ticket size={23} /></span>
+        <button type="button" className="cinema-bonus-tab" onClick={openBonus} aria-label={wonPrize ? 'Открыть подарок' : 'Вытянуть счастливый билет'}>
+          <span className="cinema-bonus-tab__posters" aria-hidden="true">
+            {ticketImages.slice(0, 4).map((poster, index) => (
+              <span className="cinema-bonus-tab__poster" key={poster} style={{ backgroundImage: `url(${poster})` }}>
+                <i>{index + 1}</i>
+              </span>
+            ))}
+          </span>
           <span className="cinema-bonus-tab__copy">
-            <small>{wonPrize ? 'Ваш билет' : 'Счастливый билет'}</small>
             <strong>
               <span className="cinema-bonus-tab__label cinema-bonus-tab__label--desktop">
-                {wonPrize ? 'Мой бонус' : 'Получить бонус'}
+                <span className="cinema-bonus-tab__action">{wonPrize ? 'Бонус уже выбран' : 'Счастливый билет'}</span>
+                <span className="cinema-bonus-tab__title">{wonPrize ? 'Ваш подарок →' : 'Вытянуть билет →'}</span>
               </span>
               <span className="cinema-bonus-tab__label cinema-bonus-tab__label--mobile">
-                {wonPrize ? 'Мой бонус' : 'Вытянуть счастливый билет'}
+                <span className="cinema-bonus-tab__action">{wonPrize ? 'Бонус уже выбран' : 'Счастливый билет'}</span>
+                <span className="cinema-bonus-tab__title">{wonPrize ? 'Ваш подарок →' : 'Вытянуть билет →'}</span>
               </span>
             </strong>
           </span>
