@@ -12,7 +12,14 @@ import goosebumpsLessonImage from '../assets/goosebumps-2-sample-2.png';
 export function PricingSection() {
   const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
   const [pricingIndex, setPricingIndex] = useState(0);
-  const [pricingViewportRef, pricingEmblaApi] = useEmblaCarousel({ loop: true, align: 'center', startIndex: 1 });
+  const [pricingViewportRef, pricingEmblaApi] = useEmblaCarousel({
+    loop: false,
+    align: 'center',
+    startIndex: 1,
+    duration: 32,
+    skipSnaps: false,
+    containScroll: 'trimSnaps'
+  });
   const discountEndsAt = new Date('2026-08-31T23:59:59+03:00').getTime();
   const [discountTimeLeft, setDiscountTimeLeft] = useState(() => Math.max(0, discountEndsAt - Date.now()));
 
@@ -51,7 +58,7 @@ export function PricingSection() {
       title: 'Пары и мини-группы',
       price: '1200',
       oldPrice: '1500 ₽',
-      unit: 'с человека',
+      unit: '',
       images: [groupSpeakingImage, groupVideoImage, groupPracticeImage],
       extraBenefit: 'Подбор пары по уровню',
       description: 'Занятия в паре или мини-группе до 4 человек. Общение с единомышленниками, взаимная мотивация и более доступная цена.',
@@ -111,6 +118,7 @@ export function PricingSection() {
             type="button"
             className="pricing-carousel__arrow pricing-carousel__arrow--left"
             onClick={() => pricingEmblaApi?.scrollPrev()}
+            disabled={pricingIndex === 0}
             aria-label="Предыдущий формат"
           >
             <ChevronLeft size={25} />
@@ -171,6 +179,7 @@ export function PricingSection() {
             type="button"
             className="pricing-carousel__arrow pricing-carousel__arrow--right"
             onClick={() => pricingEmblaApi?.scrollNext()}
+            disabled={pricingIndex === carouselFormats.length - 1}
             aria-label="Следующий формат"
           >
             <ChevronRight size={25} />

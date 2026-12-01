@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
+import AutoScroll from 'embla-carousel-auto-scroll';
 import { ChevronLeft, ChevronRight, Film, Play } from 'lucide-react';
 
 const videos = [
@@ -18,23 +19,24 @@ function videoUrl(id: string, start?: string, autoplay = false) {
 }
 
 export function VideoShowcaseSection() {
-  const [paused, setPaused] = useState(false);
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
-  const [viewportRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
+  const [viewportRef, emblaApi] = useEmblaCarousel(
+    { loop: true, align: 'start', dragFree: true },
+    [AutoScroll({
+      speed: 0.55,
+      startDelay: 900,
+      playOnInit: true,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+      stopOnFocusIn: true
+    })]
+  );
 
   const slide = (direction: -1 | 1) => {
     if (!emblaApi) return;
     if (direction === -1) emblaApi.scrollPrev();
     else emblaApi.scrollNext();
   };
-
-  useEffect(() => {
-    if (paused || !emblaApi) return;
-    const timer = window.setInterval(() => {
-      emblaApi.scrollNext();
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [paused, emblaApi]);
 
   return (
     <section id="videos" className="movie-videos-section">
@@ -45,15 +47,12 @@ export function VideoShowcaseSection() {
 
       <div
         className="movie-video-strip"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onTouchStart={() => setPaused(true)}
       >
         <button className="movie-video-nav movie-video-nav--left" type="button" onClick={() => slide(-1)} aria-label="Предыдущее видео">
           <ChevronLeft size={24} />
         </button>
 
-        <div ref={viewportRef} className="movie-video-viewport" onPointerDown={() => setPaused(true)}>
+        <div ref={viewportRef} className="movie-video-viewport">
           <div className="movie-video-rail">
             {videos.map((video) => (
               <article className={`movie-video-card${activeVideo === video.id ? ' is-video-active' : ''}`} key={video.id}>
@@ -72,7 +71,7 @@ export function VideoShowcaseSection() {
                       aria-label={`Открыть видео «${video.title}»`}
                       onClick={() => {
                         setActiveVideo(video.id);
-                        setPaused(true);
+                        emblaApi?.plugins()?.autoScroll?.stop();
                       }}
                     >
                       <span className="movie-video-card__play" aria-hidden="true"><Play size={24} fill="currentColor" /></span>
