@@ -86,22 +86,15 @@ interface CatalogItem {
   topics?: string[];
   icon?: string;
   poster?: string;
-  selfStudyAvailable?: boolean;
 }
 
-type CatalogFilter = 'Все' | 'Фильмы' | 'Сериалы' | 'Самостоятельное прохождение' | 'Интенсивы';
+type CatalogFilter = 'Все' | 'Фильмы' | 'Сериалы' | 'Интенсивы';
 
 export function CatalogSection() {
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
   const [activeFilter, setActiveFilter] = useState<CatalogFilter>('Все');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [showContactOptions, setShowContactOptions] = useState(false);
-
-  const openAsyncFormat = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
-    window.dispatchEvent(new CustomEvent('select-pricing-format', { detail: { key: 'async' } }));
-    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
 
   // Image collections for each catalog item
   const catalogImages: { [key: string]: string[] } = {
@@ -137,7 +130,6 @@ export function CatalogSection() {
       poster: insideOut2Poster,
       detailedInfo: 'Райли стала подростком, и вместе с этим в её голове появляются новые эмоции: Тревожность, Зависть, Скука и Смущение. Привычные эмоции — Радость, Печаль, Гнев, Страх и Брезгливость — должны научиться работать с новыми «гостями», пока Райли переживает важные изменения в своей жизни.',
       topics: ['Эмоции и чувства', 'Взросление', 'Дружба', 'Семейные отношения'],
-      selfStudyAvailable: true
     },
     {
       level: 'A2–B1',
@@ -150,7 +142,6 @@ export function CatalogSection() {
       poster: silverpointPoster,
       detailedInfo: 'Четверо подростков приезжают в летний лагерь Сильверпойнт, где 15 лет назад пропали четверо других детей. Когда начинают происходить странные события, друзья понимают, что прошлое лагеря хранит темные секреты, и им предстоит разгадать эту загадку.',
       topics: ['Лагерь и отдых', 'Подростковая жизнь', 'Тайны и загадки', 'Дружба'],
-      selfStudyAvailable: true
     },
     {
       level: 'A1–A2',
@@ -163,7 +154,6 @@ export function CatalogSection() {
       poster: goosebumps2Poster,
       detailedInfo: 'Сонни и Сэм находят в заброшенном доме таинственную книгу и случайно выпускают на свободу куклу Слэппи. Вскоре хэллоуинские украшения оживают, и друзьям приходится спасать город от монстров, которых они сами выпустили.',
       topics: ['Хэллоуин', 'Дружба', 'Страхи', 'Приключения'],
-      selfStudyAvailable: true
     },
     {
       level: 'A2–B1',
@@ -176,7 +166,6 @@ export function CatalogSection() {
       poster: sulphurSpringsSeason1Poster,
       detailedInfo: 'Гриффин вместе с семьёй переезжает в старый отель «Тремонт», который жители города считают населённым призраками. Вместе с новой подругой Харпер он начинает расследовать исчезновение девочки по имени Саванна и обнаруживает тайный портал, ведущий в прошлое.',
       topics: ['Знакомство и семья', 'Тайны старого отеля', 'Путешествия во времени', 'Дружба'],
-      selfStudyAvailable: true
     },
     {
       level: 'A2–B1',
@@ -189,7 +178,6 @@ export function CatalogSection() {
       poster: sulphurSpringsSeason2Poster,
       detailedInfo: 'Харпер пытается раскрыть тайны своей семьи и её давнюю связь с отелем «Тремонт». Вместе с Гриффином она отправляется в прошлое, где новое расследование превращается в опасное приключение и может навсегда изменить их дружбу.',
       topics: ['Семейная история', 'Тайны старого отеля', 'Путешествия во времени', 'Дружба'],
-      selfStudyAvailable: true
     },
     {
       level: 'B1–B2',
@@ -202,7 +190,6 @@ export function CatalogSection() {
       poster: walkingDeadPoster,
       detailedInfo: 'После зомби-апокалипсиса шериф Рик Граймс просыпается из комы и обнаруживает, что мир изменился навсегда. Он ищет свою семью и объединяется с группой выживших, которые пытаются найти безопасное убежище в мире, где угроза исходит не только от ходячих мертвецов, но и от живых людей.',
       topics: ['Выживание', 'Лидерство', 'Моральные дилеммы', 'Командная работа'],
-      selfStudyAvailable: true
     },
     {
       level: 'A2–B1',
@@ -215,7 +202,6 @@ export function CatalogSection() {
       poster: benedictPoster,
       detailedInfo: 'Четверо необычных детей-сирот проходят серию сложных испытаний и получают приглашение от загадочного мистера Бенедикта. Им предстоит тайная миссия — проникнуть в закрытый институт и остановить злодея, который угрожает всему миру с помощью скрытых сообщений.',
       topics: ['Загадки и головоломки', 'Дружба', 'Приключения', 'Интеллект'],
-      selfStudyAvailable: true
     },
     {
       level: 'B1–B2',
@@ -228,7 +214,6 @@ export function CatalogSection() {
       poster: wednesday2Poster,
       detailedInfo: 'Уэнсдей Аддамс продолжает учёбу в академии Nevermore, где сталкивается с новыми загадками и мистическими событиями. Развивая свои психические способности, она пытается раскрыть тайны, которые угрожают её друзьям и всей академии.',
       topics: ['Школа', 'Мистика', 'Чёрный юмор', 'Семейные ценности'],
-      selfStudyAvailable: true
     },
     {
       level: 'A1–A2',
@@ -241,7 +226,6 @@ export function CatalogSection() {
       poster: gravityFallsPoster,
       detailedInfo: 'Близнецы Диппер и Мэйбл приезжают на лето к двоюродному дедушке Стэну в загадочный городок Гравити Фолз. Здесь они находят таинственный дневник, полный записей о паранормальных явлениях, и начинают расследовать странные события, происходящие в городе.',
       topics: ['Приключения', 'Тайны', 'Семья', 'Юмор'],
-      selfStudyAvailable: true
     },
     {
       level: 'B1–B2',
@@ -254,7 +238,6 @@ export function CatalogSection() {
       poster: charmedPoster,
       detailedInfo: 'Три сестры Хэллиуэлл узнают, что они — потомственные ведьмы с уникальными способностями. Объединив свои силы, они становятся «Зачарованными» — самыми могущественными добрыми ведьмами. Теперь им предстоит защищать невинных людей от демонов и тёмных сил, при этом пытаясь вести нормальную жизнь.',
       topics: ['Магия', 'Семейные узы', 'Борьба добра и зла', 'Женская сила'],
-      selfStudyAvailable: true
     },
     {
       level: 'A1–A2',
@@ -267,7 +250,6 @@ export function CatalogSection() {
       poster: christmasChroniclesPoster,
       detailedInfo: 'Брат и сестра Кейт и Тедди решают поймать Санта-Клауса на камеру в рождественскую ночь. Их план оборачивается невероятным приключением, когда они случайно разрушают сани Санты, и теперь им предстоит помочь спасти Рождество, пока не наступило утро.',
       topics: ['Приключения', 'Семья', 'Рождество', 'Дружба'],
-      selfStudyAvailable: true
     },
     {
       level: 'A1–A2',
@@ -280,7 +262,6 @@ export function CatalogSection() {
       poster: theHollowPoster,
       detailedInfo: 'Трое подростков — Адам, Мира и Кай — просыпаются в странной комнате без каких-либо воспоминаний о том, кто они и как сюда попали. Чтобы выбраться и вернуть память, им придётся пройти через серию испытаний в мире, полном загадок и опасностей.',
       topics: ['Приключения', 'Загадки', 'Дружба', 'Выживание'],
-      selfStudyAvailable: true
     },
     {
       level: 'A2–B2',
@@ -293,7 +274,6 @@ export function CatalogSection() {
       poster: strangerThingsPoster,
       detailedInfo: 'В маленьком городке Хокинс таинственным образом исчезает мальчик по имени Уилл. Его друзья начинают поиски и встречают странную девочку с необычными способностями по имени Одиннадцать. Вместе они обнаруживают секретные правительственные эксперименты и пугающий параллельный мир под названием Изнанка.',
       topics: ['Дружба', 'Загадки и тайны', '80-е годы', 'Сверхъестественное'],
-      selfStudyAvailable: true
     },
     {
       level: 'B1–B2',
@@ -306,7 +286,6 @@ export function CatalogSection() {
       poster: breakingBadPoster,
       detailedInfo: 'Учитель химии Уолтер Уайт узнаёт, что у него неоперабельный рак лёгких. Отчаявшись обеспечить будущее своей семьи, он использует свои знания химии для производства запрещенных веществ вместе со своим бывшим учеником Джесси. Так начинается его путь от обычного учителя к опасному преступнику.',
       topics: ['Моральные дилеммы', 'Семья', 'Выбор и последствия', 'Криминальный мир'],
-      selfStudyAvailable: true
     },
     {
       level: 'B1–B2',
@@ -319,7 +298,6 @@ export function CatalogSection() {
       poster: vanityFairPoster,
       detailedInfo: 'Бекки Шарп — умная и амбициозная девушка без состояния и связей, мечтающая пробиться в высшее общество викторианской Англии. Используя своё остроумие и обаяние, она манипулирует окружающими, чтобы достичь богатства и положения в общесте, где всё решают деньги и происхождение.',
       topics: ['Светское общество', 'Амбиции', 'Социальные интриги', 'Исторический период'],
-      selfStudyAvailable: true
     },
     {
       level: 'A2–B1',
@@ -332,7 +310,6 @@ export function CatalogSection() {
       poster: intensiveA2B1Poster,
       detailedInfo: 'Ускоренный курс для продолжающих. Изучаем Past Continuous и сравниваем его с Past Simple, вопросы и вопросительные слова, время Present Perfect, сравниваем Present Perfect и Past Simple, разбираем First Conditional и Defining relative clauses.',
       topics: ['Past Continuous', 'Past Continuous vs Past Simple', 'Questions', 'Present Perfect', 'Present Perfect vs Past Simple', 'First Conditional', 'Relative clauses'],
-      selfStudyAvailable: true
     },
     {
       level: 'A1–A2',
@@ -345,7 +322,6 @@ export function CatalogSection() {
       poster: intensiveA1A2Poster,
       detailedInfo: 'Ускоренный курс для тех, кто уже знаком с основами. Углубляем знания глагола to be, осваиваем Present Continuous и Present Simple, учимся различать эти времена, изучаем прошедшее время (was/were и Past Simple) с правильными и неправильными глаголами. Бонусная тема: Food (еда).',
       topics: ['To be', 'Present Continuous', 'Present Simple', 'Present Simple vs Continuous', 'Was/were', 'Past Simple (regular)', 'Past Simple (irregular)', 'Food'],
-      selfStudyAvailable: true
     },
     {
       level: 'A1',
@@ -358,7 +334,6 @@ export function CatalogSection() {
       poster: intensiveA1Poster,
       detailedInfo: 'Ускоренный курс для начинающих с нуля. Изучаем глагол to be, одежду, предметы (this/that), описание дома, конструкцию there is/are, части тела и лица с have got, модальный глагол can с глаголами действия, распорядок дня и все формы Present Simple.',
       topics: ['To be', 'Одежда и предметы', 'Дом', 'There is/are', 'Части тела', 'Can + действия', 'Мой день', 'Present Simple'],
-      selfStudyAvailable: true
     }
   ];
 
@@ -379,15 +354,12 @@ export function CatalogSection() {
     }
   };
 
-  const filters: CatalogFilter[] = ['Все', 'Фильмы', 'Сериалы', 'Самостоятельное прохождение', 'Интенсивы'];
+  const filters: CatalogFilter[] = ['Все', 'Фильмы', 'Сериалы', 'Интенсивы'];
 
   const filteredItems = catalogItems.filter((item) => {
     if (activeFilter === 'Все') return true;
     if (activeFilter === 'Фильмы') return item.format === 'Фильм';
     if (activeFilter === 'Сериалы') return item.format === 'Сериал';
-    if (activeFilter === 'Самостоятельное прохождение') {
-      return item.selfStudyAvailable === true && item.format !== 'Интенсив';
-    }
     return item.format === 'Интенсив';
   });
 
@@ -513,21 +485,6 @@ export function CatalogSection() {
                           {item.format}
                         </span>
                       </div>
-                      {item.selfStudyAvailable && (
-                        <button
-                          type="button"
-                          onClick={openAsyncFormat}
-                          className="catalog-self-study-link text-xs bg-[#c084fc]/20 text-[#c084fc] px-3 py-1.5 rounded-xl border border-[#c084fc]/50 shadow-[0_0_10px_rgba(192,132,252,0.3)]"
-                          style={{
-                            minWidth: '112px',
-                            textAlign: 'center',
-                            lineHeight: 1.25,
-                            textShadow: '0 0 8px rgba(192, 132, 252, 0.6)'
-                          }}
-                        >
-                          Можно пройти<br />самостоятельно
-                        </button>
-                      )}
                     </div>
 
                     <h4 className="mb-3 group-hover:text-[#ff6b9d] transition-colors">{item.titleRu}</h4>

@@ -1,13 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import { Sparkles, Users, BookOpen, X, Send, MessageCircle, MessageSquare, Heart, ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import { Sparkles, Users, X, Send, MessageCircle, MessageSquare, Heart, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import individualImage from '../assets/dinara-movies-about.png';
-import asyncImage from '../assets/goosebumps-2-sample-1.png';
 import groupSpeakingImage from '../assets/cbf21d473cc5c0578fa8bd45a53e3835bf912e25.png';
 import groupVideoImage from '../assets/7514af2591455042492ca6c1a5d6612c8415bd27.png';
 import groupPracticeImage from '../assets/5520d63e3a6937241b7cc92bb867aa4be94db3df.png';
-import sulphurLessonImage from '../assets/sulphur-springs-season-1-sample-1.jpg';
-import goosebumpsLessonImage from '../assets/goosebumps-2-sample-2.png';
 
 export function PricingSection() {
   const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
@@ -95,33 +92,8 @@ export function PricingSection() {
       features: ['Индивидуальная программа', 'Гибкое расписание', 'Максимум внимания'],
       format: 'Индивидуальные занятия',
       icon: Sparkles
-    },
-    {
-      key: 'async',
-      label: 'Самостоятельно',
-      title: 'Асинхронные занятия',
-      price: '3499',
-      oldPrice: '5499 ₽',
-      unit: '',
-      images: [asyncImage, goosebumpsLessonImage, sulphurLessonImage],
-      extraBenefit: null,
-      description: 'Полная программа по фильму на ваш выбор с готовыми заданиями и автопроверкой. Я проверяю устные задания и отвечаю на вопросы в чате.',
-      features: ['Личный аккаунт на 30 дней', 'Свой темп обучения', 'Обратная связь'],
-      format: 'Самостоятельное прохождение',
-      icon: BookOpen
     }
   ];
-
-  useEffect(() => {
-    const selectRequestedFormat = (event: Event) => {
-      const requestedKey = (event as CustomEvent<{ key?: string }>).detail?.key;
-      const requestedIndex = carouselFormats.findIndex((format) => format.key === requestedKey);
-      if (requestedIndex >= 0) pricingEmblaApi?.scrollTo(requestedIndex);
-    };
-
-    window.addEventListener('select-pricing-format', selectRequestedFormat);
-    return () => window.removeEventListener('select-pricing-format', selectRequestedFormat);
-  }, [pricingEmblaApi]);
 
   return (
     <>
@@ -215,7 +187,7 @@ export function PricingSection() {
           </div>
         </div>
         
-        <div className="pricing-legacy-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" aria-hidden="true">
+        <div className="pricing-legacy-grid grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto" aria-hidden="true">
           {/* Group */}
           <div className="pricing-format-card bg-gradient-to-br from-[#1a2347]/60 to-[#0f1629]/60 rounded-2xl p-8 backdrop-blur-sm border border-white/10 hover:border-[#ffd700]/30 transition-all duration-300 relative overflow-hidden flex flex-col">
             <div className="flex items-center gap-2 mb-4">
@@ -369,59 +341,6 @@ export function PricingSection() {
             </button>
           </div>
 
-          {/* Course */}
-          <div className="pricing-format-card bg-gradient-to-br from-[#3a4567]/50 to-[#2f3750]/50 rounded-2xl p-8 backdrop-blur-sm border border-white/10 hover:border-[#c084fc]/30 transition-all duration-300 relative overflow-hidden flex flex-col">
-            <div className="flex items-center gap-2 mb-4">
-              <BookOpen size={20} className="text-[#c084fc]" />
-              <span className="text-xs uppercase tracking-wider text-white bg-gradient-to-r from-purple-500 to-violet-500 px-4 py-1.5 rounded-full shadow-lg shadow-purple-500/50 border border-purple-400/50">
-                Самостоятельно
-              </span>
-            </div>
-            
-            <h3 className="mb-4">Асинхронные занятия</h3>
-            <p className="text-gray-300 mb-6">
-              Полная программа по фильму на ваш выбор с готовыми заданиями и автопроверкой для самостоятельного просмотра и прохождения. Можно проходить в удобное время. Я даю обратную связь по устным заданиям и отвечаю на вопросы в чате.
-            </p>
-            
-            {/* Price */}
-            <div className="mb-6 pb-6 border-b border-white/10">
-              <div className="flex items-baseline gap-3">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl text-white">3499</span>
-                  <span className="text-xl text-gray-400">₽</span>
-                </div>
-                <span className="text-lg text-gray-500 line-through whitespace-nowrap">5499 ₽</span>
-              </div>
-            </div>
-            
-            <ul className="space-y-3">
-              <li className="flex gap-3">
-                <span className="text-[#c084fc] mt-1">✓</span>
-                <span className="text-gray-300">Доступ на месяц</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-[#c084fc] mt-1">✓</span>
-                <span className="text-gray-300">Свой темп обучения</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-[#c084fc] mt-1">✓</span>
-                <span className="text-gray-300">Обратная связь</span>
-              </li>
-            </ul>
-
-            <button
-              type="button"
-              onClick={() => setSelectedFormat('Самостоятельное прохождение')}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-white hover:scale-105 transition-all"
-              style={{
-                marginTop: 'auto',
-                backgroundColor: '#8B5BD6',
-                boxShadow: '0 8px 22px rgba(139, 91, 214, 0.24)'
-              }}
-            >
-              Выбрать
-            </button>
-          </div>
         </div>
       </div>
     </section>
